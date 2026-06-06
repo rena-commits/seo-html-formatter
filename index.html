@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>SEO HTML Formatter for Bloggers</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; padding: 40px; max-width: 700px; margin: auto; background-color: #fcfcfc; color: #333; }
+        h1 { font-size: 24px; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        textarea { width: 100%; height: 250px; margin-bottom: 15px; padding: 15px; border: 1px solid #ccc; border-radius: 4px; resize: vertical; font-size: 15px; line-height: 1.5; }
+        button { padding: 12px 20px; background: #222; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; font-size: 16px; }
+        button:hover { background: #444; }
+        .output-label { margin-top: 30px; font-weight: bold; font-size: 14px; color: #666; }
+        .output { background: #fff; padding: 20px; margin-top: 10px; border: 1px solid #ddd; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>블로그 SEO HTML 포맷터 ⚡️</h1>
+    <p style="color: #666; font-size: 14px; margin-bottom: 20px;">
+        텍스트 초안을 작성하면 SEO에 최적화된 깔끔한 HTML 태그(H2, 인용구 등)로 자동 변환하고 클립보드에 복사합니다. 다중 사이트 포스팅 시간을 단축하세요.
+    </p>
+    
+    <textarea id="inputText" placeholder="여기에 텍스트를 입력하세요.&#10;&#10;# 제목 (H2로 변환)&#10;> 인용문 (블록쿼트로 변환)&#10;일반 텍스트는 P 태그로 감싸집니다."></textarea>
+    
+    <button onclick="convertAndCopy()">HTML 변환 및 클립보드 복사</button>
+    
+    <div class="output-label">변환된 HTML 결과 (자동 복사됨):</div>
+    <div id="outputText" class="output">결과가 여기에 표시됩니다.</div>
+
+    <script>
+        function convertAndCopy() {
+            const text = document.getElementById('inputText').value;
+            const lines = text.split('\n');
+            let html = '';
+            
+            lines.forEach(line => {
+                if(line.trim() === '') return;
+                
+                if(line.startsWith('# ')) {
+                    html += `<h2 style="border-bottom: 1px solid #333; padding-bottom: 5px; margin-top: 30px;">${line.substring(2)}</h2>\n`;
+                } else if(line.startsWith('> ')) {
+                    html += `<blockquote style="border-left: 3px solid #333; padding-left: 15px; color: #666; margin: 20px 0;">${line.substring(2)}</blockquote>\n`;
+                } else {
+                    html += `<p style="line-height: 1.8; font-size: 16px; margin-bottom: 15px;">${line}</p>\n`;
+                }
+            });
+            
+            const outputDiv = document.getElementById('outputText');
+            outputDiv.textContent = html;
+            
+            navigator.clipboard.writeText(html).then(() => {
+                alert("HTML이 복사되었습니다! 에디터(HTML 모드)에 바로 붙여넣으세요.");
+            });
+        }
+    </script>
+</body>
+</html>
